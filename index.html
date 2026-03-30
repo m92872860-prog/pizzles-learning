@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Amplifier Learning (p5.js)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+
+<body style="background:#0f172a; color:white; text-align:center;">
+<h2>⚡ Amplifier Animation (Interactive)</h2>
+<p>🔴 Input | 🟢 Output | Adjust Gain</p>
+
+<script>
+let gainSlider;
+let mode = "inverting";
+let t = 0;
+
+function setup() {
+  createCanvas(700, 300);
+  gainSlider = createSlider(0.5, 5, 2, 0.1);
+  gainSlider.position(20, height + 20);
+
+  let invBtn = createButton("Inverting");
+  invBtn.position(200, height + 20);
+  invBtn.mousePressed(() => mode = "inverting");
+
+  let nonInvBtn = createButton("Non-Inverting");
+  nonInvBtn.position(280, height + 20);
+  nonInvBtn.mousePressed(() => mode = "non");
+
+}
+
+function draw() {
+  background(2, 6, 23);
+
+  let gain = gainSlider.value();
+
+  // Titles
+  fill(255);
+  textSize(16);
+  text("Mode: " + mode + " | Gain: " + gain, 20, 20);
+
+  drawAxes();
+
+  // Draw waves
+  strokeWeight(2);
+
+  // Input (RED)
+  stroke(255, 80, 80);
+  noFill();
+  beginShape();
+  for (let x = 0; x < width; x++) {
+    let input = sin((x + t) * 0.03);
+    let y = height/2 - input * 50;
+    vertex(x, y);
+  }
+  endShape();
+
+  // Output (GREEN)
+  stroke(80, 255, 120);
+  beginShape();
+  for (let x = 0; x < width; x++) {
+    let input = sin((x + t) * 0.03);
+    let output;
+
+    if (mode === "inverting") {
+      output = -gain * input;
+    } else {
+      output = gain * input;
+    }
+
+    let y = height/2 - output * 50;
+    vertex(x, y);
+  }
+  endShape();
+
+  t += 2;
+}
+
+function drawAxes() {
+  stroke(150);
+  line(0, height/2, width, height/2);
+}
+</script>
+
+</body>
+</html>
